@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // No GitHub Pages o site fica em /Pulse/; localmente continua em /.
+    base: process.env.BASE_PATH || '/',
     plugins: [
       react(),
       tailwindcss(),

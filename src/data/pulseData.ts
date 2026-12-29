@@ -10,10 +10,10 @@ import {
   WorkoutPlan,
 } from '../types/pulse';
 
-export const HERO_IMAGE_URL = '/src/assets/images/workout_running_hero_1797884507220.jpg';
-export const CAMILA_AVATAR_URL = '/src/assets/images/avatar_camila_1797884506613.jpg';
-export const LUCAS_AVATAR_URL = '/src/assets/images/avatar_lucas_1797884507717.jpg';
-export const MARIANA_AVATAR_URL = '/src/assets/images/avatar_mariana_1797884507858.jpg';
+export const HERO_IMAGE_URL = import.meta.env.BASE_URL + 'src/assets/images/workout_running_hero_1797884507220.jpg';
+export const CAMILA_AVATAR_URL = import.meta.env.BASE_URL + 'src/assets/images/avatar_camila_1797884506613.jpg';
+export const LUCAS_AVATAR_URL = import.meta.env.BASE_URL + 'src/assets/images/avatar_lucas_1797884507717.jpg';
+export const MARIANA_AVATAR_URL = import.meta.env.BASE_URL + 'src/assets/images/avatar_mariana_1797884507858.jpg';
 
 export interface AvatarOption {
   id: string;
