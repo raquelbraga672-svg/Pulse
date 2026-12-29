@@ -1,0 +1,6 @@
+{
+  "name": "Pulse",
+  "description": "Seu personal trainer com IA por voz adaptado ao seu ritmo e humor de hoje.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

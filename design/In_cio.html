@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db4de4f1d1cbeee9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pulse-bg': '#0E0F12',
+        'neon-lime': '#C6FF3D',
+        'coral-alert': '#FF6B57',
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'secondary': '#FF6B57',
+        'on-secondary': '#2B0300',
+        'secondary-container': '#410000',
+        'on-secondary-container': '#FFDAD4',
+        'surface': '#0E0F12',
+        'surface-container-low': '#16181D',
+        'surface-container': '#1D2027',
+        'surface-container-high': '#252932',
+        'on-surface': '#F2F0F4',
+        'on-surface-variant': '#ABABAF',
+        'outline': '#5E5E62',
+        'outline-variant': '#303034',
+        'error': '#FF5449',
+        'on-error': '#2B0300',
+        'success': '#C6FF3D',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes micHalo {
+      0% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.15; }
+      100% { transform: scale(0.96); opacity: 0.55; }
+    }
+    .animate-mic-halo {
+      animation: micHalo 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin pt-gutter-xl pb-28 gap-gutter-xl">
+
+    <!-- Cabeçalho: Saudação com nome e avatar da usuária -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRNSgzxHn97W1bCx_zUpAYBur2fNAIlLLdskau_i-v0UKFiqyYHxEYx_UbGet9UTxvTjt0Nmr-ItQA3HA2yKcctbeXeRPcH3V7jx7iPcCqA2c4YHQn1PbzCfUoB1ygvq4mbWa11b8NWNw4h1XBi8vACV8Emga9aTSlh9rVlPJIGxhjY1XgiimPRMSf1uO0AL5j90VdljliOyxhRlQqX1bsWtNzN0sUONt6Tax_dY0HW516eDJp_x8" alt="Avatar de Camila" class="w-12 h-12 rounded-full object-cover border-2 border-primary shrink-0" data-stitch-original-src="c72046659630435b===../../images/avatar_camila.jpg">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Segunda-feira, 21 dez</span>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Olá, Camila</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">local_fire_department</span>
+          7 dias
+        </span>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificações" onclick="showToast(&#39;Coach IA: seu treino de hoje está pronto!&#39;)" class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl">
+      <!-- Card de destaque: Check-in de humor + Microfone por voz -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Coach IA • Check-in diário</span>
+            <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Como você está se sentindo hoje?</h2>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">graphic_eq</span>
+        </header>
+
+        <!-- Opções de humor em emojis -->
+        <div class="grid grid-cols-5 gap-gutter-xs" role="radiogroup" aria-label="Humor de hoje">
+          <button type="button" onclick="selectMood(this, &#39;Cansada&#39;)" class="mood-btn p-gutter-sm rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs transition-transform duration-state-change active:scale-95">
+            <span class="text-headline-md" aria-hidden="true">😴</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cansada</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Sem ânimo&#39;)" class="mood-btn p-gutter-sm rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs transition-transform duration-state-change active:scale-95">
+            <span class="text-headline-md" aria-hidden="true">😕</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Desanim.</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Normal&#39;)" class="mood-btn p-gutter-sm rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs transition-transform duration-state-change active:scale-95">
+            <span class="text-headline-md" aria-hidden="true">😐</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Normal</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Animada&#39;)" class="mood-btn p-gutter-sm rounded-lg bg-primary-container border border-primary flex flex-col items-center gap-gutter-xs transition-transform duration-state-change active:scale-95">
+            <span class="text-headline-md" aria-hidden="true">😊</span>
+            <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Animada</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Energia total&#39;)" class="mood-btn p-gutter-sm rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs transition-transform duration-state-change active:scale-95">
+            <span class="text-headline-md" aria-hidden="true">⚡</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Com gás</span>
+          </button>
+        </div>
+
+        <!-- Botão grande de microfone para responder por voz -->
+        <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+          <div class="relative flex items-center justify-center">
+            <span id="mic-halo" class="absolute w-20 h-20 rounded-full bg-primary animate-mic-halo pointer-events-none"></span>
+            <button id="mic-btn" data-component-id="button-icon-mic" data-component-type="button" data-component-variant="icon" type="button" aria-label="Responder por voz ao Coach IA" onclick="toggleVoiceMic()" class="relative w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+              <span id="mic-icon" class="material-symbols-outlined text-display-md-mobile" aria-hidden="true">mic</span>
+            </button>
+          </div>
+          <span id="mic-status" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Toque para responder por voz</span>
+        </div>
+      </section>
+
+      <!-- Treino do dia sugerido pela IA -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Treino de hoje</h2>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Sugerido pela IA</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full p-gutter-xl rounded-xl bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/60 flex flex-col gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="workout-tag" class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">directions_run</span>
+                Corrida Intervalada • Zona 3-4
+              </span>
+              <h3 id="workout-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Tiros progressivos 5 km</h3>
+            </div>
+            <span id="workout-duration" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high font-mono text-mono-md text-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">34 min</span>
+          </header>
+
+          <!-- Métricas previstas grandes e fortes -->
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs border-t border-outline-variant/50">
+            <div class="flex flex-col">
+              <span id="workout-dist" class="font-display text-display-md-mobile text-on-surface tabular-nums" data-design-text-token="display-md-mobile">5,0</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">km previstos</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="workout-pace" class="font-display text-display-md-mobile text-primary tabular-nums" data-design-text-token="display-md-mobile">5:18</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">pace alvo /km</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="workout-bpm" class="font-display text-display-md-mobile text-secondary tabular-nums" data-design-text-token="display-md-mobile">158</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">bpm médio</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm">
+            <button id="start-workout-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="toggleStartWorkout()" class="flex-1 h-12 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] active:scale-[0.98]">
+              <span id="start-workout-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span id="start-workout-label" data-design-text-token="label-lg">Iniciar treino</span>
+            </button>
+            <button data-component-id="button-icon-voice-adjust" data-component-type="button" data-component-variant="icon" type="button" aria-label="Adaptar treino por voz" onclick="showToast(&#39;Coach IA: ajustando intensidade para seu ritmo.&#39;)" class="w-12 h-12 shrink-0 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Resumo da semana -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Resumo semanal</h2>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">bolt</span>
+            Recorde de ritmo
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <article class="h-full p-gutter-md rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">route</span>
+            <div class="flex flex-col">
+              <span class="font-display text-display-md-mobile text-on-surface tabular-nums" data-design-text-token="display-md-mobile">18,4</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">km totais</span>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-md rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">fitness_center</span>
+            <div class="flex flex-col">
+              <span class="font-display text-display-md-mobile text-on-surface tabular-nums" data-design-text-token="display-md-mobile">4</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">treinos</span>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-md rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">local_fire_department</span>
+            <div class="flex flex-col">
+              <span class="font-display text-display-md-mobile text-secondary tabular-nums" data-design-text-token="display-md-mobile">7</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">sequência</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Metas em andamento -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Metas em andamento</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="p-gutter-lg rounded-xl bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Correr 5 km abaixo de 26 min</span>
+              <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">82%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-primary"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Melhor marca atual: 26:42 min</span>
+          </article>
+
+          <article class="p-gutter-lg rounded-xl bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fazer a primeira barra fixa</span>
+              <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">60%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full w-3/5 rounded-full bg-secondary"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fase 3: negativas controladas</span>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div id="pulse-toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-max max-w-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary text-on-surface font-label text-label-sm"></div>
+
+  <!-- Barra de navegação inferior fixa com 5 abas -->
+  <nav aria-label="Navegação principal" class="fixed bottom-0 left-0 right-0 z-30 flex justify-center px-page-margin pb-gutter-md pointer-events-none">
+    <div class="w-full max-w-md pointer-events-auto rounded-xl bg-surface-container/90 backdrop-blur-md border border-outline-variant/60 px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <button type="button" onclick="selectNavTab(this, &#39;Início&#39;)" aria-current="page" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+      </button>
+      <button type="button" onclick="selectNavTab(this, &#39;Treino&#39;)" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">exercise</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Treino</span>
+      </button>
+      <button type="button" onclick="selectNavTab(this, &#39;Coach IA&#39;)" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">graphic_eq</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Coach IA</span>
+      </button>
+      <button type="button" onclick="selectNavTab(this, &#39;Amigos&#39;)" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Amigos</span>
+      </button>
+      <button type="button" onclick="selectNavTab(this, &#39;Perfil&#39;)" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const moodWorkouts = {
+      'Cansada': { title: 'Caminhada leve & mobilidade', duration: '22 min', dist: '2,4', pace: '8:30', bpm: '112' },
+      'Sem ânimo': { title: 'Trote leve de ativação', duration: '25 min', dist: '3,5', pace: '6:20', bpm: '132' },
+      'Normal': { title: 'Corrida contínua 4 km', duration: '28 min', dist: '4,0', pace: '5:45', bpm: '146' },
+      'Animada': { title: 'Tiros progressivos 5 km', duration: '34 min', dist: '5,0', pace: '5:18', bpm: '158' },
+      'Energia total': { title: 'HIIT + Ritmo forte 6 km', duration: '38 min', dist: '6,0', pace: '4:52', bpm: '170' }
+    };
+
+    function selectMood(btn, label) {
+      document.querySelectorAll('.mood-btn').forEach(el => {
+        el.classList.remove('bg-primary-container', 'border-primary');
+        el.classList.add('bg-surface-container-low', 'border-outline-variant');
+        const txt = el.querySelector('[data-design-text-token]');
+        if (txt) {
+          txt.classList.remove('text-on-primary-container');
+          txt.classList.add('text-on-surface-variant');
+        }
+      });
+      btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
+      btn.classList.add('bg-primary-container', 'border-primary');
+      const txt = btn.querySelector('[data-design-text-token]');
+      if (txt) {
+        txt.classList.remove('text-on-surface-variant');
+        txt.classList.add('text-on-primary-container');
+      }
+      const w = moodWorkouts[label];
+      if (w) {
+        document.getElementById('workout-title').textContent = w.title;
+        document.getElementById('workout-duration').textContent = w.duration;
+        document.getElementById('workout-dist').textContent = w.dist;
+        document.getElementById('workout-pace').textContent = w.pace;
+        document.getElementById('workout-bpm').textContent = w.bpm;
+        showToast('Treino adaptado para humor: ' + label);
+      }
+    }
+
+    let micActive = false;
+    function toggleVoiceMic() {
+      micActive = !micActive;
+      const btn = document.getElementById('mic-btn');
+      const icon = document.getElementById('mic-icon');
+      const status = document.getElementById('mic-status');
+      const halo = document.getElementById('mic-halo');
+      if (micActive) {
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-secondary', 'text-on-secondary');
+        halo.classList.remove('bg-primary');
+        halo.classList.add('bg-secondary');
+        icon.textContent = 'graphic_eq';
+        status.textContent = 'Ouvindo você... toque para concluir';
+      } else {
+        btn.classList.remove('bg-secondary', 'text-on-secondary');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        halo.classList.remove('bg-secondary');
+        halo.classList.add('bg-primary');
+        icon.textContent = 'mic';
+        status.textContent = 'Toque para responder por voz';
+        showToast('Coach IA: entendi! Treino ajustado para hoje.');
+      }
+    }
+
+    let workoutStarted = false;
+    function toggleStartWorkout() {
+      workoutStarted = !workoutStarted;
+      const icon = document.getElementById('start-workout-icon');
+      const label = document.getElementById('start-workout-label');
+      if (workoutStarted) {
+        icon.textContent = 'pause';
+        label.textContent = 'Treino em andamento';
+        showToast('Treino iniciado! Coach IA ativo por voz.');
+      } else {
+        icon.textContent = 'play_arrow';
+        label.textContent = 'Iniciar treino';
+        showToast('Treino pausado.');
+      }
+    }
+
+    function selectNavTab(btn, name) {
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.removeAttribute('aria-current');
+        el.classList.remove('text-primary');
+        el.classList.add('text-on-surface-variant');
+        const ic = el.querySelector('.material-symbols-outlined');
+        if (ic) ic.style.fontVariationSettings = "'FILL' 0";
+      });
+      btn.setAttribute('aria-current', 'page');
+      btn.classList.remove('text-on-surface-variant');
+      btn.classList.add('text-primary');
+      const ic = btn.querySelector('.material-symbols-outlined');
+      if (ic) ic.style.fontVariationSettings = "'FILL' 1";
+      if (name !== 'Início') {
+        showToast('Aba ' + name + ' selecionada');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('pulse-toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+  </script>
+
+
+</body></html>

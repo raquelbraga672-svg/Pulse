@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boas-vindas e Login — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db4de4f1d1cbeee9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pulse-bg': '#0E0F12',
+        'neon-lime': '#C6FF3D',
+        'coral-alert': '#FF6B57',
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'secondary': '#FF6B57',
+        'on-secondary': '#2B0300',
+        'secondary-container': '#410000',
+        'on-secondary-container': '#FFDAD4',
+        'surface': '#0E0F12',
+        'surface-container-low': '#16181D',
+        'surface-container': '#1D2027',
+        'surface-container-high': '#252932',
+        'on-surface': '#F2F0F4',
+        'on-surface-variant': '#ABABAF',
+        'outline': '#5E5E62',
+        'outline-variant': '#303034',
+        'error': '#FF5449',
+        'on-error': '#2B0300',
+        'success': '#C6FF3D',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 0.25; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .animate-voice-ring {
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-xl gap-gutter-xl">
+
+    <!-- Topo: Marca Pulse e destaque visual de voz -->
+    <header class="flex flex-col gap-gutter-lg pt-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary text-headline-md" aria-hidden="true">graphic_eq</span>
+          </div>
+          <span class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Pulse</span>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Coach IA por voz</span>
+      </div>
+
+      <!-- Hero visual compacto com foto e badge de voz -->
+      <div class="relative rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container-low">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEf98gtjAiD2kbYygRnvq5WfAnQz41LZXXYZiLooZNtYqvUj1_7X9aJKNEcK5Ne7_f-QSA_CR2PyHH3ttOcDrXqvbdM2de9ktLDXorGjdUmBInA86f2f8W1TcFDNTELnz2VvxE9kM-9BpBIJmwEKHNaV8AHTIE-G93TjV4qmDREjU0q5-fRjybOAKz7YwrxZA-QVXf1ANy6raadmnp7JXsahmA-RQ-AO0KCKGXlBKzQs_SgQJm70EvQ1vaofqQBw" alt="Corredora em treino noturno urbano" class="w-full h-44 object-cover opacity-80" data-stitch-original-src="14966b3896703f8a===../../images/workout_running_hero.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-md-mobile text-on-surface text-balance" data-design-text-token="display-md-mobile">Treine com quem te ouve.</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Seu personal trainer com IA adaptado ao seu ritmo e humor de hoje.</p>
+          </div>
+          <div class="relative shrink-0">
+            <span class="absolute inset-0 rounded-full bg-primary animate-voice-ring pointer-events-none"></span>
+            <div class="relative w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Card principal de Login (Glassmorphism) -->
+    <main class="flex flex-col gap-gutter-lg">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Entrar na sua conta</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Continue sua sequência de treinos e metas.</p>
+        </header>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+          <!-- E-mail -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">E-mail</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" placeholder="camila@exemplo.com.br" inputmode="email" class="w-full pl-11 pr-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <!-- Senha -->
+          <label data-component-id="input-field-icon-password" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Senha</span>
+              <button type="button" onclick="showToast(&#39;Enviamos um link de recuperação para o seu e-mail.&#39;)" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Esqueci a senha</button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" class="w-full pl-11 pr-11 py-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-on-surface-variant font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" onclick="togglePass()" aria-label="Mostrar senha" class="absolute right-3 text-on-surface-variant hover:text-on-surface p-1">
+                <span id="pass-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- CTA Entrar -->
+          <a href="../inicio/Inicio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] active:scale-[0.98]">
+            <span data-design-text-token="label-lg">Entrar com e-mail</span>
+          </a>
+        </form>
+
+        <!-- Divisor -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-outline-variant"></div>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ou</span>
+          <div class="h-px flex-1 bg-outline-variant"></div>
+        </div>
+
+        <!-- Login com Google -->
+        <a href="../criar-avatar-perfil/CriarAvatarPerfil.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] active:scale-[0.98]">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-lg">Continuar com Google</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Rodapé de cadastro -->
+    <footer class="flex items-center justify-center gap-gutter-xs pb-gutter-sm">
+      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Primeira vez no Pulse?</span>
+      <a href="../criar-avatar-perfil/CriarAvatarPerfil.html" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Criar conta grátis</a>
+    </footer>
+  </div>
+
+  <!-- Toast de feedback -->
+  <div id="pulse-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-primary text-on-surface font-label text-label-sm"></div>
+
+  <script>
+    function togglePass() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('pass-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('pulse-toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar e Questionário — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db4de4f1d1cbeee9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pulse-bg': '#0E0F12',
+        'neon-lime': '#C6FF3D',
+        'coral-alert': '#FF6B57',
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'secondary': '#FF6B57',
+        'on-secondary': '#2B0300',
+        'secondary-container': '#410000',
+        'on-secondary-container': '#FFDAD4',
+        'surface': '#0E0F12',
+        'surface-container-low': '#16181D',
+        'surface-container': '#1D2027',
+        'surface-container-high': '#252932',
+        'on-surface': '#F2F0F4',
+        'on-surface-variant': '#ABABAF',
+        'outline': '#5E5E62',
+        'outline-variant': '#303034',
+        'error': '#FF5449',
+        'on-error': '#2B0300',
+        'success': '#C6FF3D',
+        'on-success': '#141F00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'voice-pulse': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'voice-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'voice-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin py-gutter-xl gap-gutter-xl">
+
+    <!-- Cabeçalho com progresso do onboarding -->
+    <header class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <a href="../boas-vindas-login/BoasVindasLogin.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-transform duration-state-change ease-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">Passo 2 de 2</span>
+        <a href="../inicio/Inicio.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Pular</a>
+      </div>
+
+      <!-- Barra de progresso -->
+      <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+        <div class="h-full w-4/5 rounded-full bg-primary"></div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Personalize seu perfil</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Crie seu avatar e conte ao Coach IA como você gosta de treinar.</p>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl pb-gutter-xl">
+      <!-- Seção 1: Criador de Avatar -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-xl bg-surface-container/80 backdrop-blur-md border border-outline-variant/60 flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="relative shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRNSgzxHn97W1bCx_zUpAYBur2fNAIlLLdskau_i-v0UKFiqyYHxEYx_UbGet9UTxvTjt0Nmr-ItQA3HA2yKcctbeXeRPcH3V7jx7iPcCqA2c4YHQn1PbzCfUoB1ygvq4mbWa11b8NWNw4h1XBi8vACV8Emga9aTSlh9rVlPJIGxhjY1XgiimPRMSf1uO0AL5j90VdljliOyxhRlQqX1bsWtNzN0sUONt6Tax_dY0HW516eDJp_x8" alt="Prévia do avatar de Camila" class="w-20 h-20 rounded-full object-cover border-2 border-primary" data-stitch-original-src="c72046659630435b===../../images/avatar_camila.jpg">
+            <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center border-2 border-surface">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Seu avatar atlético</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Toque para ajustar rosto, cabelo e roupa esportiva.</p>
+          </div>
+        </div>
+
+        <!-- Abas de personalização do avatar -->
+        <div class="grid grid-cols-3 gap-gutter-sm" role="tablist" aria-label="Categorias do avatar">
+          <button type="button" role="tab" aria-selected="true" onclick="selectAvatarTab(this, &#39;Rosto&#39;)" class="avatar-tab py-gutter-sm px-gutter-md rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">face</span>
+            <span data-design-text-token="label-sm">Rosto</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectAvatarTab(this, &#39;Cabelo&#39;)" class="avatar-tab py-gutter-sm px-gutter-md rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">face_3</span>
+            <span data-design-text-token="label-sm">Cabelo</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectAvatarTab(this, &#39;Roupa&#39;)" class="avatar-tab py-gutter-sm px-gutter-md rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">apparel</span>
+            <span data-design-text-token="label-sm">Roupa</span>
+          </button>
+        </div>
+
+        <!-- Opções da aba ativa -->
+        <div id="avatar-options" class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" onclick="selectAvatarOption(this)" class="avatar-opt px-gutter-xs py-gutter-sm min-w-0 rounded-lg bg-surface-container-high border-2 border-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">sentiment_satisfied</span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Foco</span>
+          </button>
+          <button type="button" onclick="selectAvatarOption(this)" class="avatar-opt px-gutter-xs py-gutter-sm min-w-0 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs hover:border-primary">
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">mood</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sorrindo</span>
+          </button>
+          <button type="button" onclick="selectAvatarOption(this)" class="avatar-opt px-gutter-xs py-gutter-sm min-w-0 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs hover:border-primary">
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Intenso</span>
+          </button>
+          <button type="button" onclick="selectAvatarOption(this)" class="avatar-opt px-gutter-xs py-gutter-sm min-w-0 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-gutter-xs hover:border-primary">
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sereno</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção 2: Nível atual -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Qual é o seu nível atual?</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" onclick="selectLevel(this)" class="level-btn px-gutter-sm py-gutter-md min-w-0 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_walk</span>
+            <span data-design-text-token="label-sm">Iniciante</span>
+          </button>
+          <button type="button" onclick="selectLevel(this)" class="level-btn px-gutter-sm py-gutter-md min-w-0 rounded-lg bg-primary-container border border-primary text-on-primary-container font-label text-label-sm flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_run</span>
+            <span data-design-text-token="label-sm">Intermediário</span>
+          </button>
+          <button type="button" onclick="selectLevel(this)" class="level-btn px-gutter-sm py-gutter-md min-w-0 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sprint</span>
+            <span data-design-text-token="label-sm">Avançado</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção 3: Esportes favoritos -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Esportes favoritos</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="toggleChip(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Corrida</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="toggleChip(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Musculação</span>
+          </button>
+          <button data-component-id="chip-filter-selected-2" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="toggleChip(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Calistenia</span>
+          </button>
+          <button data-component-id="chip-filter-3" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="toggleChip(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Ciclismo</span>
+          </button>
+          <button data-component-id="chip-filter-4" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="toggleChip(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Yoga &amp; Mobilidade</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção 4: Objetivos principais -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Seus objetivos principais</h2>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <div role="button" tabindex="0" aria-pressed="true" onclick="toggleGoal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();toggleGoal(this);}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="goal-card p-gutter-lg rounded-xl bg-primary-container/60 border border-primary flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="goal-lead-icon material-symbols-outlined text-primary text-headline-md" aria-hidden="true">timer</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Correr 5 km sem parar</h3>
+                <p class="goal-sub font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Plano progressivo de resistência</p>
+              </div>
+            </div>
+            <span class="goal-check material-symbols-outlined text-primary text-headline-md" aria-hidden="true">check_circle</span>
+          </div>
+
+          <div role="button" tabindex="0" aria-pressed="false" onclick="toggleGoal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();toggleGoal(this);}" data-component-id="card-interactive-3" data-component-type="card" data-component-variant="interactive" class="goal-card p-gutter-lg rounded-xl bg-surface-container border border-outline-variant hover:border-primary flex items-center justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="goal-lead-icon material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">fitness_center</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fazer a primeira barra fixa</h3>
+                <p class="goal-sub font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Força de costas e pegada</p>
+              </div>
+            </div>
+            <span class="goal-check material-symbols-outlined text-outline text-headline-md" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final -->
+      <a href="../inicio/Inicio.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Concluir e conhecer meu Coach</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    const avatarData = {
+      Rosto: [
+        { icon: 'sentiment_satisfied', label: 'Foco' },
+        { icon: 'mood', label: 'Sorrindo' },
+        { icon: 'bolt', label: 'Intenso' },
+        { icon: 'auto_awesome', label: 'Sereno' }
+      ],
+      Cabelo: [
+        { icon: 'face_3', label: 'Coque' },
+        { icon: 'face_4', label: 'Solto' },
+        { icon: 'spa', label: 'Trança' },
+        { icon: 'face_6', label: 'Curto' }
+      ],
+      Roupa: [
+        { icon: 'bolt', label: 'Neon' },
+        { icon: 'checkroom', label: 'Grafite' },
+        { icon: 'local_fire_department', label: 'Coral' },
+        { icon: 'dark_mode', label: 'Preto' }
+      ]
+    };
+
+    function selectAvatarTab(btn, tabName) {
+      document.querySelectorAll('.avatar-tab').forEach(el => {
+        el.setAttribute('aria-selected', 'false');
+        el.classList.remove('bg-primary-container', 'border-primary', 'text-on-primary-container');
+        el.classList.add('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.remove('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'border-primary', 'text-on-primary-container');
+
+      const opts = avatarData[tabName] || avatarData.Rosto;
+      const container = document.getElementById('avatar-options');
+      container.innerHTML = opts.map((o, idx) => `
+        <button type="button" onclick="selectAvatarOption(this)" class="avatar-opt px-gutter-xs py-gutter-sm min-w-0 rounded-lg ${idx === 0 ? 'bg-surface-container-high border-2 border-primary' : 'bg-surface-container-low border border-outline-variant'} flex flex-col items-center gap-gutter-xs hover:border-primary">
+          <span class="material-symbols-outlined ${idx === 0 ? 'text-primary' : 'text-on-surface-variant'} text-headline-md" aria-hidden="true">${o.icon}</span>
+          <span class="font-label text-label-sm ${idx === 0 ? 'text-on-surface' : 'text-on-surface-variant'}" data-design-text-token="label-sm">${o.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectAvatarOption(btn) {
+      document.querySelectorAll('.avatar-opt').forEach(el => {
+        el.classList.remove('bg-surface-container-high', 'border-2', 'border-primary');
+        el.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+        const icons = el.querySelectorAll('.material-symbols-outlined');
+        icons.forEach(i => { i.classList.remove('text-primary'); i.classList.add('text-on-surface-variant'); });
+        const lbl = el.querySelector('[data-design-text-token]');
+        if (lbl) { lbl.classList.remove('text-on-surface'); lbl.classList.add('text-on-surface-variant'); }
+      });
+      btn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant');
+      btn.classList.add('bg-surface-container-high', 'border-2', 'border-primary');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) { icon.classList.remove('text-on-surface-variant'); icon.classList.add('text-primary'); }
+      const lbl = btn.querySelector('[data-design-text-token]');
+      if (lbl) { lbl.classList.remove('text-on-surface-variant'); lbl.classList.add('text-on-surface'); }
+    }
+
+    function selectLevel(btn) {
+      document.querySelectorAll('.level-btn').forEach(el => {
+        el.classList.remove('bg-primary-container', 'border-primary', 'text-on-primary-container');
+        el.classList.add('bg-surface-container', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container', 'border-outline-variant', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'border-primary', 'text-on-primary-container');
+    }
+
+    function toggleChip(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) {
+        btn.classList.remove('bg-surface-container', 'border-outline-variant', 'text-on-surface');
+        btn.classList.add('bg-primary-container', 'border-primary', 'text-on-primary-container');
+      } else {
+        btn.classList.remove('bg-primary-container', 'border-primary', 'text-on-primary-container');
+        btn.classList.add('bg-surface-container', 'border-outline-variant', 'text-on-surface');
+      }
+    }
+
+    function toggleGoal(card) {
+      const selected = card.getAttribute('aria-pressed') === 'true';
+      card.setAttribute('aria-pressed', String(!selected));
+      const leadIcon = card.querySelector('.goal-lead-icon');
+      const sub = card.querySelector('.goal-sub');
+      const check = card.querySelector('.goal-check');
+      if (!selected) {
+        card.classList.remove('bg-surface-container', 'border-outline-variant');
+        card.classList.add('bg-primary-container/60', 'border-primary');
+        if (leadIcon) { leadIcon.classList.remove('text-on-surface-variant'); leadIcon.classList.add('text-primary'); }
+        if (sub) { sub.classList.remove('text-on-surface-variant'); sub.classList.add('text-on-primary-container'); }
+        if (check) { check.textContent = 'check_circle'; check.classList.remove('text-outline'); check.classList.add('text-primary'); }
+      } else {
+        card.classList.remove('bg-primary-container/60', 'border-primary');
+        card.classList.add('bg-surface-container', 'border-outline-variant');
+        if (leadIcon) { leadIcon.classList.remove('text-primary'); leadIcon.classList.add('text-on-surface-variant'); }
+        if (sub) { sub.classList.remove('text-on-primary-container'); sub.classList.add('text-on-surface-variant'); }
+        if (check) { check.textContent = 'radio_button_unchecked'; check.classList.remove('text-primary'); check.classList.add('text-outline'); }
+      }
+    }
+  </script>
+
+
+</body></html>
